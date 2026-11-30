@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مهندسة الرياضيات</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,'Segoe UI',Arial,sans-serif;color:#24203a;background:#fdf2f8;line-height:1.9}
+body:before{content:"";position:fixed;inset:0;z-index:-1;opacity:.11;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='180'%3E%3Ctext x='150' y='95' text-anchor='middle' font-family='Tahoma' font-size='26' font-weight='bold' fill='%237c1d6f' transform='rotate(-24 150 90)'%3Eمهندسة الرياضيات%3C/text%3E%3C/svg%3E")}
+header{background:linear-gradient(120deg,#d90f6e,#7c3aed);color:#fff;text-align:center;padding:16px}
+header h1{margin:0;font-size:1.8rem}header p{margin:2px;font-weight:bold}
+main{max-width:760px;margin:auto;padding:14px}
+.card{background:#fffffff2;border-radius:16px;padding:18px;margin:12px 0;box-shadow:0 4px 16px #7c1d6f22}
+button,.btn{font:inherit;font-weight:bold;border:0;border-radius:12px;padding:10px 18px;background:#a2168a;color:#fff;cursor:pointer;text-decoration:none;display:inline-block;margin:4px}
+button.alt{background:#eee7f8;color:#4c1d80}button:disabled{opacity:.5}
+input{font:inherit;width:100%;padding:11px;border:2px solid #d9c6ee;border-radius:12px;margin:6px 0;text-align:center}
+.icons a{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;border-radius:14px;padding:11px 14px;margin:9px 0;font-weight:bold}
+.icons b{font-size:1.5rem}.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.grid button{margin:0}.big{padding:30px;font-size:1.35rem}
+.q{font-size:1.15rem;font-weight:bold}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.opts button{background:#fff;color:#24203a;border:2px solid #d9c6ee;margin:0;direction:rtl}
+.opts button.sel{border-color:#7c3aed;background:#ede4ff}
+.opts button.ok{border-color:#15803d;background:#dcfce7}.opts button.no{border-color:#b91c1c;background:#fee2e2}
+.sol{background:#f5f0ff;border-radius:12px;padding:8px 14px;margin-top:8px}
+.m{display:inline-flex;direction:rtl;align-items:center;gap:7px;flex-wrap:wrap;justify-content:center;vertical-align:middle;margin:0 4px}
+.num{display:inline-flex;direction:rtl;align-items:center;gap:2px;vertical-align:middle;margin:0 2px}
+.mx{display:inline-flex;direction:ltr;align-items:center;gap:3px}
+.fr{display:inline-flex;flex-direction:column;text-align:center;line-height:1.35;vertical-align:middle;min-width:1.2em}
+.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 3px}
+.p{font-size:1.7em;font-weight:normal}.op{padding:0 2px}
+.rt{display:inline-flex;direction:rtl;align-items:stretch;vertical-align:middle;margin:0 4px}
+.rt sup{align-self:flex-start;font-size:.7em;margin-left:-5px}
+.rs{width:15px;background:currentColor;transform:scaleX(-1);clip-path:polygon(0 55%,20% 48%,42% 78%,88% 0,100% 0,100% 8%,45% 100%,38% 100%,12% 60%,3% 64%)}
+.rb{border-top:2px solid currentColor;padding:2px 6px;display:flex;align-items:center}
+.ov{text-decoration:overline}
+.nl{width:100%;display:block;margin:8px 0}.nl line{stroke:#24203a;stroke-width:2}.nl circle{fill:#d90f6e}.nl text{text-anchor:middle;font-size:17px;fill:#24203a}
+.warn{background:#fff7e0;border:1px solid #f1c24b;border-radius:12px;padding:10px}
+.modal{position:fixed;inset:0;background:#0007;display:flex;align-items:center;justify-content:center;padding:16px;z-index:9;text-align:center}
+.kind{border-top:4px solid #a2168a;margin-top:22px}.regen{width:100%;margin:4px 0}
+.link{background:none;color:#6b21a8;text-decoration:underline}
+@media(max-width:480px){.opts{grid-template-columns:1fr}}
+</style></head><body>
+<header><h1>👩‍🏫📐 مهندسة الرياضيات</h1><p>الصف الثامن – مراجعة الوحدة الثانية</p></header>
+<main id="app"><div class="card" style="text-align:center"><b>⚠️ الموقع لم يعمل في شاشة المعاينة هذه</b><br>افتحه من رابط الموقع أو من متصفح Chrome أو Safari</div></main>
+<script>
+/* ===== إعدادات المعلمة ===== */
+const SCRIPT_URL = "";          // الصقي هنا رابط Google Apps Script (ينتهي بـ ‎/exec)
+const DEFAULT_PASSWORD = "1234"; // تعمل فقط إذا كان الرابط أعلاه فارغًا
+const TEACHER_WA = "96569943365";
+/* =========================== */
+const H=s=>String(s).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]).replace(/\./g,'٫');
+const W=s=>String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)), pick=a=>a[R(0,a.length-1)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const g=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a||1};
+const F=(n,d=1)=>{if(d<0){n=-n;d=-d}const k=g(n,d);return{n:n/k,d:d/k}};
+const add=(a,b)=>F(a.n*b.d+b.n*a.d,a.d*b.d), neg=a=>F(-a.n,a.d), sub=(a,b)=>add(a,neg(b)), mul=(a,b)=>F(a.n*b.n,a.d*b.d), div=(a,b)=>F(a.n*b.d,a.d*b.n), val=a=>a.n/a.d;
+/* العرض من اليمين إلى اليسار */
+const m=(...x)=>'<span class="m">'+x.join('')+'</span>';
+const t=s=>'<bdi>'+H(s)+'</bdi>';
+const op=s=>'<span class="op">'+s+'</span>';
+const sg=x=>x?'<span class="sg">−</span>':'';
+const frac=(a,b)=>'<span class="fr"><span>'+a+'</span><span>'+b+'</span></span>';
+/* عدد كسري أو كسر كما هو (بدون تبسيط) */
+const mx=(neg_,w,n,d)=>'<span class="num">'+sg(neg_)+'<span class="mx">'+(w?'<span>'+H(w)+'</span>':'')+(n?frac(H(n),H(d)):'')+'</span></span>';
+/* كسر مبسط على صورة عدد كسري */
+const Q=x=>{const a=Math.abs(x.n),w=Math.floor(a/x.d),r=a%x.d;return r?mx(x.n<0,w,r,x.d):'<span class="num">'+sg(x.n<0)+t(w)+'</span>'};
+const I=x=>'<span class="num">'+sg(x.n<0)+frac(H(Math.abs(x.n)),H(x.d))+'</span>';
+const dec=(v,p)=>'<span class="num">'+sg(v<0)+t((Math.abs(v)/10**p).toFixed(p).replace(/\.?0+$/,m_=>m_.includes('.')?'':m_))+'</span>';
+const D=(v,p)=>{let s=(Math.abs(v)/10**p).toFixed(p);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return '<span class="num">'+sg(v<0)+t(s)+'</span>'};
+const par=h=>m('<span>(</span>',h,'<span>)</span>').replace('<span>(</span>','<span class="p">&#40;</span>').replace('<span>)</span>','<span class="p">&#41;</span>');
+const root=(h,i)=>'<span class="rt">'+(i?'<sup>'+H(i)+'</sup>':'')+'<span class="rs"></span><span class="rb">'+h+'</span></span>';
+const list=a=>a.join('<span class="op">،</span>');
+/* اختيارات بدون تكرار */
+function mc(q,ans,wrong,steps,hint){const o=[ans];for(const w of shuf(wrong)){if(o.length<4&&!o.includes(w))o.push(w)}const c=shuf(o);return{q,c,a:c.indexOf(ans),steps,hint}}
+function fm(x,extra=[]){ /* بدائل خاطئة لناتج كسري */
+ const w=[neg(x),add(x,F(1,x.d)),sub(x,F(1,x.d)),add(x,F(1)),sub(x,F(1)),F(x.n,x.d+1),add(x,F(1,2))];
+ return [...extra,...w].filter(y=>y.n*x.d!==x.n*y.d).map(Q)}
+const rmix=(den)=>{const d=den||pick([3,4,5,6,8]);let n;do n=R(1,d-1);while(g(n,d)>1);return{w:R(1,7),n,d}};
+const mv=(o,s=1)=>F(s*(o.w*o.d+o.n),o.d);
+const show=(o,s=1)=>mx(s<0,o.w,o.n,o.d);
+
+/* ١ خط الأعداد */
+function gLine(){const d=pick([3,4,5]);let ks=[];while(ks.length<4){const k=R(-2*d+1,2*d-1);if(k&&!ks.includes(k))ks.push(k)}
+ ks.sort((a,b)=>a-b);const L=['أ','ب','ج','د'],j=R(0,3),x=F(ks[j],d);
+ let s='<svg viewBox="0 0 440 70" class="nl" direction="ltr"><line x1="10" y1="35" x2="430" y2="35"/>';
+ for(let k=-2*d;k<=2*d;k++){const X=220+k*200/d/1,xx=220+(k/d)*100,big=k%d==0;s+=`<line x1="${xx}" y1="${big?25:30}" x2="${xx}" y2="${big?45:40}"/>`;if(big)s+=`<text x="${xx}" y="64">${k<0?H(-k/d)+'-':H(k/d)}</text>`}
+ ks.forEach((k,i)=>{const xx=220+(k/d)*100;s+=`<circle cx="${xx}" cy="35" r="5"/><text x="${xx}" y="18">${L[i]}</text>`});s+='</svg>';
+ const q='أي نقطة تمثّل العدد '+Q(x)+' ؟'+s;
+ return{q,c:L,a:j,hint:'كل وحدة مقسّمة إلى '+H(d)+' أجزاء متساوية',steps:['المقام '+H(d)+'، لذلك كل وحدة مقسّمة إلى '+H(d)+' أجزاء',(x.n<0?'العدد سالب، فنتحرك من الصفر إلى اليسار':'العدد موجب، فنتحرك من الصفر إلى اليمين')+' بمقدار '+H(Math.abs(ks[j]))+' من الأجزاء','النقطة هي ('+L[j]+')']}}
+/* ٢ الترتيب */
+function gOrder(){const up=Math.random()<.5;let a;const base=R(0,6);
+ do{const d=pick([4,5]),n=R(1,d-1),p=base*100+pick([25,35,45,65,75,85]),q=base*10+R(1,9);
+ a=[{v:(base*d+n)/d,h:mx(false,base,n,d)},{v:-(base*d+n)/d,h:mx(true,base,n,d)},{v:p/100,h:D(p,2)},{v:-q/10,h:D(-q,1)}]}while(new Set(a.map(x=>x.v)).size<4);
+ const s=a.slice().sort((x,y)=>up?x.v-y.v:y.v-x.v);const str=z=>m(list(z.map(x=>x.h)));
+ const w=[str(s.slice().reverse()),str([s[1],s[0],s[2],s[3]]),str([s[0],s[1],s[3],s[2]]),str([s[0],s[2],s[1],s[3]])];
+ return mc('رتِّب ترتيبًا '+(up?'تصاعديًّا':'تنازليًّا')+' : '+m(list(shuf(a).map(x=>x.h))),str(s),w,
+ ['نحوّل كل الأعداد إلى صورة عشرية: '+m(list(a.map(x=>m(x.h,op('≈'),D(Math.round(x.v*1000),3))))),'العدد السالب أصغر من العدد الموجب، وفي السوالب الأبعد عن الصفر هو الأصغر','الترتيب: '+str(s)],'حوّل جميع الأعداد إلى أعداد عشرية ثم قارن')}
+/* ٣ الأعداد العشرية */
+function gDec(){const o=pick(['+','−']);let a=R(101,999)*10*pick([-1,1]),b=R(1001,4999)*pick([-1,1]);
+ const r=o=='+'?a+b:a-b,eb=o=='+'?b:-b;
+ return mc('أوجِد الناتج: '+m(D(a,3),op(o),b<0?par(D(b,3)):D(b,3)),D(r,3),[D(-r,3),D(a-eb,3),D(-(a-eb),3),D(r+1000,3),D(r+10,3)],
+ [(o=='−'?'نحوّل الطرح إلى جمع المعكوس: ':'نكتب المسألة: ')+m(D(a,3),op('+'),eb<0?par(D(eb,3)):D(eb,3)),(a<0)==(eb<0)?'الإشارتان متشابهتان: نجمع القيمتين المطلقتين ونضع الإشارة نفسها':'الإشارتان مختلفتان: نطرح الأصغر من الأكبر ونضع إشارة العدد ذي القيمة المطلقة الأكبر','نرتب الفواصل تحت بعض، والناتج = '+D(r,3)],'انتبه للإشارات ورتّب الفاصلة العشرية')}
+/* ٤ جمع وطرح الأعداد الكسرية */
+function gAddF(){let A=rmix(),B=rmix();while(A.d==B.d&&A.n==B.n)B=rmix();const s1=pick([-1,1]),o=pick(['+','−']);
+ const x=mv(A,s1),y=mv(B),r=o=='+'?add(x,y):sub(x,y),l=A.d*B.d/g(A.d,B.d);const U=z=>m(sg(z.n<0),frac(H(Math.abs(z.n)*l/z.d),H(l)));
+ return mc('أوجِد الناتج في أبسط صورة: '+m(show(A,s1),op(o),show(B)),Q(r),fm(r,[o=='+'?sub(x,y):add(x,y)]),
+ ['نحوّل إلى كسور غير فعلية: '+m(I(x),op(o),I(y)),'المضاعف المشترك الأصغر للمقامين = '+H(l),'نوحّد المقامات: '+m(U(x),op(o),U(y)),'الناتج في أبسط صورة = '+Q(r)],'حوّل إلى كسر غير فعلي ثم وحّد المقامات')}
+/* عشري مع كسري */
+function gMixDec(){const d=pick([3,6,9]),w=R(1,6);let n=R(1,d-1);while(g(n,d)>1)n=R(1,d-1);const k=R(11,89),x=F(-k,10),y=F(w*d+n,d),r=add(x,y);
+ return mc('أوجِد الناتج في أبسط صورة: '+m(D(-k,1),op('+'),mx(false,w,n,d)),Q(r),fm(r,[sub(x,y),sub(y,x)]),['نحوّل العدد العشري إلى كسر: '+m(D(-k,1),op('='),Q(x)),'نحوّل إلى كسور غير فعلية: '+m(I(x),op('+'),I(y)),'نوحّد المقامات ونجمع، فيكون الناتج = '+Q(r)],'حوّل العدد العشري إلى كسر اعتيادي')}
+/* ٥ ضرب وقسمة */
+function gMul(){const o=pick(['×','÷']),A=rmix(),B=rmix(),s=pick([1,-1]),x=mv(A),y=mv(B,s),r=o=='×'?mul(x,y):div(x,y);
+ return mc('أوجِد الناتج في أبسط صورة: '+m(show(A),op(o),s<0?par(show(B,s)):show(B)),Q(r),fm(r,[o=='×'?div(x,y):mul(x,y)]),
+ ['نحوّل إلى كسور غير فعلية: '+m(I(x),op(o),I(y)),o=='÷'?'نحوّل القسمة إلى ضرب في المعكوس الضربي: '+m(I(x),op('×'),I(F(y.d,y.n))):'نختصر العوامل المشتركة ثم نضرب البسط × البسط والمقام × المقام','الناتج = '+Q(r),'تذكّر: موجب × سالب = سالب'],'حوّل الأعداد الكسرية أولاً')}
+function gParen(){const d=pick([5,7,9,11]),a=R(2,d-1),k=pick([2,3]);let b=R(1,a*k-1);const A=rmix(pick([2,4,5,6])),x=mv(A),p=F(a,d),q=F(b,d*k),i=sub(p,q),r=mul(x,i);
+ return mc('أوجِد الناتج: '+m(show(A),op('×'),par(m(mx(false,0,a,d),op('−'),mx(false,0,b,d*k)))),Q(r),fm(r,[mul(x,add(p,q)),sub(mul(x,p),q),i]),
+ ['نبدأ بما داخل القوسين، ونوحّد المقام إلى '+H(d*k)+': '+m(frac(H(a*k),H(d*k)),op('−'),frac(H(b),H(d*k)),op('='),Q(i)),'نضرب: '+m(I(x),op('×'),I(i)),'الناتج = '+Q(r)],'ابدأ بالعملية داخل القوسين')}
+function gThree(){const A=rmix(3),B=rmix(pick([4,9])),C=rmix(pick([6,2])),x=mv(A,-1),y=mv(B),z=mv(C),r=add(add(x,y),z),l=[3,B.d,C.d].reduce((p,c)=>p*c/g(p,c));
+ return mc('أوجِد الناتج: '+m(show(A,-1),op('+'),show(B),op('+'),show(C)),Q(r),fm(r,[add(add(neg(x),y),z),add(sub(x,y),z)]),['كسور غير فعلية: '+m(I(x),op('+'),I(y),op('+'),I(z)),'المقام المشترك = '+H(l),'نجمع البسوط من اليمين إلى اليسار، فيكون الناتج = '+Q(r)],'وحّد المقامات الثلاثة')}
+/* ٦ المعكوس والدوري */
+function gInv(){const A=rmix(),x=mv(A),s=pick([1,-1]),v=F(s*x.n,x.d),r=F(v.d,v.n);
+ return mc('المعكوس الضربي للعدد '+show(A,s)+' هو:',I(r),[I(neg(r)),I(v),I(neg(v)),mx(s<0,A.w,A.d,A.n)],['نحوّل إلى كسر غير فعلي: '+I(v),'نبدّل البسط والمقام مع بقاء الإشارة: '+I(r),'للتأكد: العدد × معكوسه = '+H(1)],'المعكوس الضربي لا يغيّر الإشارة')}
+function gRep(){const k=R(1,8),r=Math.random()<.5,bar='<bdi><span>'+H('0.')+'<span class="ov">'+H(k)+'</span></span></bdi>';
+ const right=r?I(F(k,9)):D(k,1);const eq=Math.random()<.5;const rhs=eq?(r?I(F(k,9)):D(k,1)):D(k,1);const ok=eq&&r;
+ return{q:'صح أم خطأ: '+m(bar,op('='),rhs),c:['صحيحة','غير صحيحة'],a:ok?0:1,hint:'الشرطة تعني أن الرقم يتكرر بلا نهاية',steps:['العدد '+bar+' يساوي '+H('0.'+String(k).repeat(5))+'...','وعلى صورة كسر = '+I(F(k,9)),ok?'العبارة صحيحة':'العبارة غير صحيحة']}}
+/* ٧ الجذر التربيعي */
+function gSqrt(){const type=R(0,2);let a=R(2,15),b=1,q,ans,w,st;
+ if(type==1&&a==8)a=12;if(type==2){} if(type==0){ans=t(a);q=root(t(a*a));w=[t(a*10),t(Math.floor(a*a/2)),t(a+1),t(a-1),t(a*a*2)];st=['نبحث عن عدد موجب مربعه '+H(a*a),H(a)+' × '+H(a)+' = '+H(a*a),'الناتج = '+ans]}
+ else if(type==1){const p=pick([1,2]),s=10**p;if(a%10==0)a++;ans=D(a,p);q=root(D(a*a,2*p));w=[D(a,p+1),D(a,p-1),D(a+1,p),D(a*a,2*p+1)];st=['نكتب العدد على صورة كسر: '+frac(H(a*a),H(s*s)),'نأخذ جذر البسط وجذر المقام: '+frac(H(a),H(s)),'الناتج = '+ans]}
+ else{do{a=R(1,11);b=R(2,13)}while(g(a,b)>1||a==b||(a==9&&b==10));ans=frac(H(a),H(b));q=root(frac(H(a*a),H(b*b)));w=[frac(H(b),H(a)),frac(H(a*a),H(b)),frac(H(a),H(b*b)),frac(H(a+1),H(b))];st=['جذر الكسر = جذر البسط ÷ جذر المقام','جذر '+H(a*a)+' = '+H(a)+' ، جذر '+H(b*b)+' = '+H(b),'الناتج = '+ans]}
+ return mc('أوجِد: '+m(q),ans,w,st,'ما العدد الذي إذا ضربته في نفسه أعطاك ما تحت الجذر؟')}
+/* ٨ الجذر التكعيبي */
+function gCbrt(){if(Math.random()<.4){const a=pick([2,3,4,6,7,8,9,10]);return mc('أوجِد: '+m(root(t(a**3),3)),t(a),[t(a*a),t(a+1),t(a-1),t(a*10),t(a*3)],[H(a)+' × '+H(a)+' × '+H(a)+' = '+H(a**3),'الناتج = '+H(a)],'ابحث عن عدد مكعبه ما تحت الجذر')}
+ const [n,d]=pick([[5,2],[5,3],[7,3],[7,4],[5,4],[6,5],[7,5],[7,2],[8,5],[9,5],[7,6]]),N=n**3,dd=d**3,w=Math.floor(N/dd),r=N%dd,x=F(n,d);
+ return mc('أوجِد: '+m(root(mx(false,w,r,dd),3)),Q(x),fm(x,[F(d,n),F(n*n,d*d),F(n,d*d)]),['نحوّل إلى كسر غير فعلي: '+frac(H(N),H(dd)),'جذر تكعيبي للبسط = '+H(n)+' وللمقام = '+H(d),'الناتج = '+Q(x)],'حوّل العدد الكسري إلى كسر غير فعلي أولاً')}
+/* ٩ تقدير الجذر */
+function gEst(){let k=R(3,12);if(k==2)k=3;const N=R(k*k+1,(k+1)**2-1),p=(a,b)=>m(t(a),op('،'),t(b));
+ return mc('العددان الصحيحان المتتاليان اللذان يقع بينهما '+m(root(t(N)))+' هما:',p(k,k+1),[p(k-1,k),p(k+1,k+2),p(k+2,k+3),p(N-1,N+1),p(k-2,k-1)],['المربعان الكاملان حول '+H(N)+' هما '+H(k*k)+' و '+H((k+1)**2),H(k*k)+' < '+H(N)+' < '+H((k+1)**2),'إذن الجذر يقع بين '+H(k)+' و '+H(k+1)],'ابحث عن أقرب مربعين كاملين')}
+/* ١٠ مسائل حياتية */
+function gLife(){const ty=R(0,2);
+ if(ty==2){const a=pick([2,3,4,6,7,8,9,10,11,12]);return mc('صندوق على شكل مكعب حجمه '+H(a**3)+' سنتيمترًا مكعبًا. أوجِد طول حرفه.',H(a)+' سم',[H(a*a)+' سم',H(a+1)+' سم',H(a*3)+' سم',H(a+2)+' سم',H(a-1)+' سم'],['حجم المكعب = طول الحرف × نفسه × نفسه','طول الحرف = الجذر التكعيبي للحجم: '+m(root(t(a**3),3)),'طول الحرف = '+H(a)+' سم'],'استخدم الجذر التكعيبي')}
+ const w=R(3,15),a=R(121,689),b=pick([15,25,35,55,65,75]),tot=w*100+50+a*10+b,[who,x,y,z]=pick([['تُعدّ نورة خلطة بهارات','الكمون','الكركم','الفلفل'],['يُعدّ فهد خليط عصير','مركّز الليمون','الماء','العسل'],['تصنع دانة صابونًا','الزيت العطري','قاعدة الصابون','اللون']]);
+ const intro=who+' بخلط '+mx(false,w,1,2)+' جرامًا من '+x+' و '+D(a,1)+' جرامًا من '+y+' و '+D(b,2)+' جرامًا من '+z+'. ';
+ if(ty==0)return mc(intro+'ما مجموع الجرامات؟',D(tot,2),[D(tot-50,2),D(tot+100,2),D(tot-b*2,2),D(tot+1000,2),D(tot+10,2)],['نحوّل العدد الكسري: '+m(mx(false,w,1,2),op('='),D(w*100+50,2)),'نجمع: '+m(D(w*100+50,2),op('+'),D(a,1),op('+'),D(b,2)),'المجموع = '+D(tot,2)+' جرامًا'],'اجمع المكونات الثلاثة');
+ const [p,q]=pick([[1,2],[1,4],[3,5],[2,5],[4,5]]),r=F(tot*p,100*q),sh=z=>{const v=Math.round(val(z)*10000);return D(v,4)};
+ return mc(intro+'إذا أردنا عمل '+mx(false,0,p,q)+' الكمية، فكم جرامًا نحتاج؟',sh(r),[sh(F(tot*q,100*p)),sh(F(tot,100)),sh(sub(F(tot,100),r)),sh(add(r,F(1))),sh(add(r,F(1,10)))],['الكمية الكاملة = '+D(tot,2)+' جرامًا','نضرب: '+m(mx(false,0,p,q),op('×'),D(tot,2)),'الكمية المطلوبة = '+sh(r)+' جرامًا'],'كلمة (الكمية) بعد الكسر تعني الضرب')}
+/* ١١ تفكير عليا */
+function gHots(){const half=Math.random()<.5;
+ if(half){return mc('س ، ص عددان نسبيان، حيث '+m(t(0),op('&lt;'),'ص',op('&lt;'),'س',op('&lt;'),t(1))+' ، ل = س × ص. أين يقع ل ؟','بين ٠ و ص',['بين ص و س','بين س و ١','بين ١ و ٢','يساوي س'],['ضرب عدد موجب في كسر بين ٠ و ١ يجعله أصغر','ل أصغر من س وأصغر من ص، وهو موجب','إذن ل بين ٠ و ص'],'جرّب أعدادًا مثل نصف وربع')}
+ let a,b;do{const d=R(3,9),e=R(3,9);a=F(R(1,d-1),d);b=F(R(1,e-1),e)}while(val(a)<=val(b));const r=mul(a,b);
+ return mc('إذا كان س = '+I(a)+' ، ص = '+I(b)+' ، ل = س × ص، فأي عبارة صحيحة؟','ل أصغر من ص',['ل بين ص و س','ل بين س و ١','ل أكبر من ١','ل يساوي س'],['ل = '+m(I(a),op('×'),I(b),op('='),I(r)),'نقارن: '+I(r)+' أصغر من '+I(b),'حاصل ضرب كسرين بين ٠ و ١ أصغر من كل منهما'],'احسب ل ثم قارنه')}
+
+/* أنواع المسائل داخل كل فكرة */
+const only=(f,test)=>()=>{let p;do{p=f()}while(!test(p));return p};
+const KINDS={
+2:[['جمع الأعداد العشرية',only(gDec,p=>p.steps[0].startsWith('نكتب'))],['طرح الأعداد العشرية',only(gDec,p=>p.steps[0].startsWith('نحوّل'))]],
+3:[['جمع وطرح عددين كسريين',gAddF],['عدد عشري مع عدد كسري',gMixDec],['جمع ثلاثة أعداد كسرية',gThree]],
+4:[['ضرب الأعداد الكسرية',only(gMul,p=>p.q.includes('×'))],['قسمة الأعداد الكسرية',only(gMul,p=>p.q.includes('÷'))],['الضرب مع الأقواس',gParen]],
+5:[['المعكوس الضربي',gInv],['الكسر العشري الدوري',gRep]],
+6:[['جذر عدد صحيح',only(gSqrt,p=>p.steps[0].startsWith('نبحث'))],['جذر عدد عشري',only(gSqrt,p=>p.steps[0].startsWith('نكتب'))],['جذر كسر',only(gSqrt,p=>p.steps[0].startsWith('جذر الكسر'))]],
+7:[['الجذر التكعيبي لعدد صحيح',only(gCbrt,p=>p.steps.length==2)],['الجذر التكعيبي لعدد كسري',only(gCbrt,p=>p.steps.length==3)]],
+9:[['مجموع المكونات',only(gLife,p=>p.q.includes('ما مجموع'))],['كسر من الكمية',only(gLife,p=>p.q.includes('إذا أردنا'))],['طول حرف المكعب',only(gLife,p=>p.q.includes('صندوق'))]],
+10:[['موقع حاصل الضرب',only(gHots,p=>p.q.includes('إذا كان'))]]};
+const TOPICS=[
+['📍','تمثيل الأعداد النسبية على خط الأعداد',['نقسم المسافة بين كل عددين صحيحين إلى أجزاء بعدد المقام.','الموجب على يمين الصفر والسالب على يساره.'],[gLine]],
+['↕️','ترتيب الأعداد النسبية',['نحوّل الأعداد إلى صورة واحدة (عشرية مثلًا) ثم نقارن.','تصاعديًّا: من الأصغر إلى الأكبر. تنازليًّا: من الأكبر إلى الأصغر.'],[gOrder]],
+['🔢','جمع وطرح الأعداد العشرية النسبية',['طرح عدد = جمع معكوسه الجمعي.','متشابهتان: نجمع ونضع الإشارة. مختلفتان: نطرح ونضع إشارة صاحب القيمة المطلقة الأكبر.'],[gDec]],
+['➕','جمع وطرح الكسور والأعداد الكسرية',['نحوّل إلى كسور غير فعلية، ثم نوحّد المقامات، ثم نبسّط.','إذا وُجد عدد عشري نحوّله إلى كسر.'],[gAddF,gAddF,gMixDec,gThree]],
+['✖️','ضرب وقسمة الأعداد النسبية',['في الضرب: بسط × بسط ومقام × مقام.','في القسمة: نضرب في المعكوس الضربي للمقسوم عليه.','نبدأ دائمًا بما داخل القوسين.'],[gMul,gMul,gParen]],
+['🔁','المعكوس الضربي والكسر العشري الدوري',['العدد × معكوسه الضربي = ١.','الكسر الدوري ذو الرقم الواحد المتكرر = الرقم ÷ ٩.'],[gInv,gRep]],
+['√','الجذر التربيعي',['الجذر التربيعي للعدد هو العدد الموجب الذي مربعه يساوي ذلك العدد.','جذر الكسر = جذر البسط على جذر المقام.'],[gSqrt]],
+['∛','الجذر التكعيبي',['الجذر التكعيبي هو العدد الذي إذا ضربته في نفسه ثلاث مرات أعطى العدد.','نحوّل العدد الكسري إلى كسر غير فعلي أولًا.'],[gCbrt]],
+['📏','تقدير الجذر التربيعي',['نحدد المربعين الكاملين اللذين يقع بينهما العدد.'],[gEst]],
+['🧴','مسائل حياتية',['نقرأ المسألة ونحدد المعطيات والمطلوب.','«كسر من الكمية» تعني الضرب، وطول حرف المكعب = الجذر التكعيبي لحجمه.'],[gLife]],
+['🧠','مهارات تفكير عليا',['حاصل ضرب عددين بين ٠ و ١ أصغر من كل منهما.'],[gHots]]];
+/* مسائل لا تتكرر */
+function make(gens,n){const out=[],seen=new Set();for(let i=0;out.length<n&&i<n*40;i++){const p=gens[out.length%gens.length]();if(!seen.has(p.q)){seen.add(p.q);out.push(p)}}return out}
+
+const $=s=>document.querySelector(s), app=$('#app');
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const norm=s=>W(String(s).normalize('NFKC')).replace(/[\s\u061C\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/g,'');
+let PASS='';
+async function api(o){const r=await fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify(o)});return r.json()}
+function ask(text,yes){const o=document.createElement('div');o.className='modal';o.innerHTML=`<div class="card"><p>${text}</p><button class="y">${yes?'نعم':'حسنًا'}</button>${yes?'<button class="alt n">رجوع</button>':''}</div>`;document.body.appendChild(o);o.querySelector('.y').onclick=()=>{o.remove();if(yes)yes()};const n=o.querySelector('.n');if(n)n.onclick=()=>o.remove()}
+function view(h){app.innerHTML=h;scrollTo(0,0)}
+const ic=(c,i,url,text)=>`<a style="background:${c}" href="${url}" target="_blank" rel="noopener"><b>${i}</b><span>${text}</span></a>`;
+function gate(){
+ const icons=PASS?'':`<div class="icons" id="icons">
+ ${ic('#128c4a','💬','https://wa.me/96569943365','للاستفسارات اضغط هنا <span class="ltr">+96569943365</span>')}
+ ${ic('#1c7fb8','✈️','https://t.me/+pjyOcLAg1NY3ZTRk','انضم إلى التليجرام لمزيد من الملفات')}
+ ${ic('#c1357e','📸','https://www.instagram.com/seddd.ra?avpt=MWhodWRzcWlseTE5cQ%3D%3D&utm_source=qr','للمزيد من الاختبارات انضم إلى إنستجرام')}
+ ${ic('#0f766e','👥','https://chat.whatsapp.com/EvF5xxo70IkLfv2zuS9FWO','انضم إلى مجتمع الواتساب')}
+ ${ic('#166534','📲','https://wa.me/201023083227','اضغط هنا للتواصل – واتساب آخر')}</div>`;
+ view(`<div class="card" style="text-align:center"><h2>🔒 أدخل كلمة السر للدخول</h2>
+ <div><input id="pw" type="password" placeholder="كلمة السر" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false" dir="ltr"><button type="button" class="alt" id="eye">👁️ إظهار ما كتبته</button><button type="button" id="go">دخول</button></div><p id="msg" role="alert"></p>${icons}
+ <button class="link" id="tb">لوحة المعلمة</button></div>`);
+ $('#tb').onclick=teacher;$('#eye').onclick=()=>{const i=$('#pw'),h=i.type==='password';i.type=h?'text':'password';$('#eye').textContent=h?'🙈 إخفاء':'👁️ إظهار ما كتبته'};
+ $('#pw').onkeydown=e=>{if(e.key==='Enter')$('#go').click()};$('#go').onclick=async()=>{const p=norm($('#pw').value),msg=$('#msg');msg.textContent='جارٍ التحقق...';
+  if(!p){msg.textContent='اكتب كلمة السر أولًا';return}
+  let ok;try{ok=SCRIPT_URL?(await api({action:'login',pass:p})).ok:p===norm(DEFAULT_PASSWORD)}catch(x){msg.textContent='⚠️ تعذّر الاتصال بخدمة كلمة السر. أبلغ المعلمة';return}
+  if(ok){PASS=p;home()}else msg.textContent='❌ كلمة السر غير صحيحة'}}
+function home(){view(`<div class="card" style="text-align:center"><h2>اختر القسم</h2><div class="grid"><button class="big" id="a">📚<br>شرح تفاعلي</button><button class="big" id="b">📝<br>الاختبار</button></div></div>`);$('#a').onclick=topics;$('#b').onclick=quizStart}
+const back=(id,l)=>`<button class="alt" id="${id}">→ ${l}</button>`;
+function topics(){view(back('h','الرئيسية')+`<div class="card"><h2>📚 الأفكار</h2><div class="grid">${TOPICS.map((T,i)=>`<button data-i="${i}">${T[0]} ${H(i+1)}. ${T[1]}</button>`).join('')}</div></div>`);
+ $('#h').onclick=home;app.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>lesson(+b.dataset.i))}
+const opts=p=>`<div class="opts">${p.c.map((c,j)=>`<button type="button" data-j="${j}">${c}</button>`).join('')}</div>`;
+const steps=p=>`<ol>${p.steps.map(s=>'<li>'+s+'</li>').join('')}</ol>`;
+function card(p,tally){const d=document.createElement('div');d.className='card';d.innerHTML=`<div class="q">${p.q}</div>${opts(p)}<button class="alt hb">💡 تلميح</button><button class="alt sb">👀 الحل</button><div class="out"></div>`;
+  const out=d.querySelector('.out'),bs=d.querySelectorAll('.opts button');
+  d.querySelector('.hb').onclick=()=>out.innerHTML='<div class="sol">'+p.hint+'</div>';
+  const sol=m_=>out.innerHTML='<div class="sol"><b>'+m_+'</b>'+steps(p)+'</div>';
+  d.querySelector('.sb').onclick=()=>sol('خطوات الحل');
+  let tried=false;bs.forEach(b=>b.onclick=()=>{const ok=+b.dataset.j===p.a;if(!tried){tried=true;tally(ok)}b.classList.add(ok?'ok':'no');if(ok){bs.forEach(x=>x.disabled=true);sol('🌟 أحسنت!')}else out.innerHTML='<div class="sol">حاول مرة أخرى. '+p.hint+'</div>'});
+  return d}
+function lesson(i){const T=TOPICS[i],kinds=KINDS[i]||[[T[1],T[3][0]]];const ex=T[3][0]();let done=0,right=0;
+ view(back('t','الأفكار')+`<div class="card"><h2>${T[0]} ${T[1]}</h2><ul>${T[2].map(x=>'<li>'+x+'</li>').join('')}</ul></div>
+ <div class="card"><h3>✏️ مثال محلول خطوة بخطوة</h3><div class="q">${ex.q}</div><div id="exs" class="sol"></div><button id="nx">الخطوة التالية ▶</button></div>
+ <h3>🎯 تدرّب – <span id="sc"></span></h3><div id="list"></div>`);
+ $('#t').onclick=topics;
+ let k=0;$('#nx').onclick=e=>{$('#exs').insertAdjacentHTML('beforeend','<div>'+H(k+1)+') '+ex.steps[k]+'</div>');if(++k==ex.steps.length)e.target.disabled=true};
+ const sc=()=>$('#sc').textContent=`صحيح ${H(right)} من ${H(done)}`;sc();
+ const tally=ok=>{done++;if(ok)right++;sc()};
+ const n=Math.max(6,Math.ceil(15/kinds.length));
+ kinds.forEach(([title,gen],ki)=>{const sec=document.createElement('section');sec.className='kind';
+  const label='🔄 مسائل جديدة بأرقام مختلفة';
+  sec.innerHTML=`<h3>النوع ${H(ki+1)}: ${title}</h3><button class="regen">${label}</button><div class="items"></div><button class="regen">${label}</button><p class="note" aria-live="polite"></p>`;
+  const items=sec.querySelector('.items'),used=new Set();let round=0;
+  const fill=()=>{let set=[];for(let t_=0;set.length<n&&t_<n*60;t_++){const p=gen();if(!used.has(p.q)){used.add(p.q);set.push(p)}}
+   if(set.length<n){used.clear();set=make([gen],n);set.forEach(p=>used.add(p.q))}
+   items.innerHTML='';set.forEach(p=>{const c=card(p,tally);c.querySelector('.q').insertAdjacentHTML('afterbegin',H(items.children.length+1)+') ');items.appendChild(c)})};
+  fill();
+  sec.querySelectorAll('.regen').forEach(b=>b.onclick=()=>{fill();sec.querySelector('.note').textContent='✅ تم توليد مجموعة جديدة ('+H(++round)+')';sec.scrollIntoView({behavior:'smooth'})});
+  $('#list').appendChild(sec)})}
+function quizStart(){view(back('h','الرئيسية')+`<div class="card"><h2>📝 اختبار الوحدة الثانية</h2>
+ <div class="warn"><b>⚠️ تأكد قبل أن تبدأ:</b><br>• كتابة اسمك إجبارية<br>• الاختبار ١٥ سؤالًا<br>• لا تُغلق الصفحة أو تحدّثها أثناء الاختبار<br>• لا يمكن تعديل الإجابات بعد التسليم</div>
+ <div><input id="nm" placeholder="اسم الطالب الثلاثي (إجباري)" maxlength="60">
+ <input id="ph" inputmode="tel" placeholder="رقم واتساب الكويتي لاستلام النتيجة (٨ أرقام – اختياري)">
+ <label><input type="checkbox" id="ck" style="width:auto"> قرأت التعليمات وكتبت اسمي الصحيح</label><br><button type="button" id="go">ابدأ الاختبار</button></div><p id="msg" role="alert"></p></div>`);
+ $('#h').onclick=home;$('#go').onclick=()=>{const n=$('#nm').value.trim(),ph=norm($('#ph').value).replace(/\D/g,'').replace(/^965(?=\d{8}$)/,'');
+  const er=n.length<3?'✋ اكتب اسمك أولًا':ph&&ph.length!==8?'رقم الهاتف يجب أن يكون ٨ أرقام':!$('#ck').checked?'ضع علامة التأكيد':'';
+  if(er){$('#msg').textContent=er;return}ask('الطالب: '+esc(n)+'<br>هل أنت مستعد لبدء الاختبار؟',()=>quiz(n,ph))}}
+function quiz(name,ph){const plan=[gLine,gOrder,gDec,gAddF,gMixDec,gThree,gMul,gParen,gInv,gRep,gSqrt,gCbrt,gEst,gLife,gHots];const qs=plan.map(f=>f()),ans=[];
+ view(`<div class="card"><b>الطالب: ${esc(name)}</b></div>`+qs.map((p,i)=>`<div class="card" data-q="${i}"><div class="q">السؤال ${H(i+1)}: ${p.q}</div>${opts(p)}</div>`).join('')+`<button id="end" class="big" style="width:100%">✅ تسليم الاختبار</button>`);
+ app.querySelectorAll('[data-q]').forEach(d=>d.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{d.querySelectorAll('.opts button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');ans[+d.dataset.q]=+b.dataset.j}));
+ $('#end').onclick=()=>{const left=qs.filter((_,i)=>ans[i]===undefined).length;ask(left?'عدد الأسئلة بدون إجابة: '+H(left)+'. هل تريد التسليم؟':'هل تريد تسليم الاختبار؟',()=>result(name,ph,qs,ans))}}
+function result(name,ph,qs,ans){const s=qs.filter((p,i)=>ans[i]===p.a).length,tot=qs.length,pc=Math.round(s*100/tot),date=new Date().toLocaleDateString('ar-KW-u-nu-arab');
+ const wrong=qs.map((p,i)=>ans[i]===p.a?0:i+1).filter(Boolean);
+ const text=`📐 مهندسة الرياضيات\nالصف الثامن – مراجعة الوحدة الثانية\nاسم الطالب: ${name}\nالدرجة: ${H(s)} من ${H(tot)} (${H(pc)}٪)\nالأسئلة الخطأ: ${wrong.length?H(wrong.join('، ')):'لا يوجد'}\nالتاريخ: ${date}`+(ph?`\nرقم الطالب: +965${ph}`:'');
+ view(`<div class="card" style="text-align:center"><h2>${pc>=80?'🏆 ممتاز':pc>=60?'👏 جيد':'💪 راجع وحاول مرة أخرى'} يا ${esc(name)}</h2><h1>${H(s)} / ${H(tot)}</h1>
+ <a class="btn" style="background:#128c4a" target="_blank" rel="noopener" href="https://wa.me/${TEACHER_WA}?text=${encodeURIComponent(text)}">📤 أرسل نتيجتي للمعلمة واتساب</a><p id="sv"></p><button class="alt" id="h">الرئيسية</button></div><h3>مراجعة الإجابات</h3>`+
+ qs.map((p,i)=>`<div class="card"><div class="q">${ans[i]===p.a?'✅':'❌'} ${H(i+1)}) ${p.q}</div><div class="opts">${p.c.map((c,j)=>`<button disabled class="${j===p.a?'ok':j===ans[i]?'no':''}">${c}</button>`).join('')}</div><div class="sol">${steps(p)}</div></div>`).join(''));
+ $('#h').onclick=home;
+ if(SCRIPT_URL){const sv=$('#sv');api({action:'result',pass:PASS,name,phone:ph,score:s,total:tot}).then(r=>sv.textContent=r.ok?'تم حفظ نتيجتك في سجل المعلمة':'لم تُحفظ النتيجة، أرسلها واتساب').catch(()=>sv.textContent='لم تُحفظ النتيجة، أرسلها واتساب')}}
+function sendLink(n,ph,s,tot){return `https://wa.me/965${ph}?text=`+encodeURIComponent(`📐 مهندسة الرياضيات\nنتيجة الطالب: ${n}\nمراجعة الوحدة الثانية – الصف الثامن\nالدرجة: ${H(s)} من ${H(tot)}\nبالتوفيق 🌟`)}
+function teacher(){view(back('h','رجوع')+`<div class="card"><h2>👩‍🏫 لوحة المعلمة</h2>
+ ${SCRIPT_URL?`<input id="ad" type="password" placeholder="الرمز السري للمعلمة"><h3>🔑 تغيير كلمة سر الطلاب</h3><input id="np" placeholder="كلمة السر الجديدة"><button id="ch">حفظ كلمة السر</button><h3>📊 نتائج الطلاب</h3><button id="ls">عرض النتائج</button><p id="msg" role="alert"></p><div id="res"></div>`
+ :`<div class="warn"><b>تغيير كلمة السر غير مفعّل بعد.</b><br>اربطي الموقع بملف Google Apps Script حسب دليل التشغيل، ليصل التغيير إلى أجهزة جميع الطلاب.</div>`}</div>
+ <div class="card"><h3>📤 إرسال نتيجة لطالب</h3><p>تُرسل من حساب الواتساب المفتوح على جهازك (استخدمي رقمك الكويتي).</p><input id="sn" placeholder="اسم الطالب"><input id="sp" inputmode="tel" placeholder="رقم الطالب الكويتي (٨ أرقام)"><input id="ss" inputmode="numeric" placeholder="الدرجة من ١٥"><button id="send">تجهيز الرسالة</button><p id="wl"></p></div>`);
+ $('#h').onclick=gate;
+ $('#send').onclick=()=>{const n=$('#sn').value.trim(),ph=norm($('#sp').value).replace(/\D/g,'').replace(/^965(?=\d{8}$)/,''),s=norm($('#ss').value);if(!n||ph.length!==8||!/^\d+$/.test(s)||+s>15)return ask('أكملي الاسم ورقمًا من ٨ أرقام ودرجة من ٠ إلى ١٥');$('#wl').innerHTML=`<a class="btn" style="background:#128c4a" target="_blank" rel="noopener" href="${sendLink(n,ph,+s,15)}">📲 افتحي الواتساب وأرسلي</a>`};
+ if(!SCRIPT_URL)return;const msg=$('#msg');
+ $('#ch').onclick=async()=>{const np=norm($('#np').value);if(np.length<4)return msg.textContent='كلمة السر ٤ خانات على الأقل';msg.textContent='...';try{const r=await api({action:'setPass',admin:norm($('#ad').value),newPass:np});msg.textContent=r.ok?'✅ تم التغيير لجميع الطلاب':'❌ رمز المعلمة غير صحيح'}catch(e){msg.textContent='تعذّر الاتصال'}};
+ $('#ls').onclick=async()=>{msg.textContent='...';try{const r=await api({action:'list',admin:norm($('#ad').value)});if(!r.ok)return msg.textContent='❌ رمز المعلمة غير صحيح';msg.textContent=r.rows.length?'':'لا توجد نتائج بعد';
+  $('#res').innerHTML=r.rows.map(x=>{const n=String(x[1]),ph=String(x[2]).replace(/\D/g,'');return `<div class="sol"><b>${esc(n)}</b> – ${H(+x[3])} من ${H(+x[4])} ${ph.length===8?`<a class="btn" target="_blank" rel="noopener" href="${sendLink(n,ph,+x[3],+x[4])}">إرسال للطالب</a>`:''}</div>`}).join('')}catch(e){msg.textContent='تعذّر الاتصال'}}}
+gate();
+</script></body></html>
